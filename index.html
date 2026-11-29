@@ -38,13 +38,26 @@ html[data-theme=dark] .pill{color:#c9c9d3}
 .panel h2{margin:0 0 4px;font-size:20px}.panel .sub{margin:0 0 18px;font-size:13px;color:#6b6962}
 html[data-theme=dark] .panel .sub{color:#9a9aa8}
 .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.btn{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.6));box-shadow:0 1px 2px rgba(20,20,40,.08),0 14px 30px -14px rgba(20,20,60,.35);transition:transform .18s,box-shadow .18s}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.6));box-shadow:0 1px 2px rgba(20,20,40,.08),0 14px 30px -14px rgba(20,20,60,.35);transition:transform .18s,box-shadow .18s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(20,20,40,.08),0 22px 40px -16px rgba(20,20,60,.45)}
-.btn b{font-size:15px}.btn span{font-size:12px;color:#7a786f}
+.btn b{font-size:15px;display:block}.btn span{font-size:12px;color:#7a786f;display:block;margin-top:3px}.os{width:30px;height:30px;flex:none}
 .btn.rec{background:linear-gradient(160deg,#4a86ea,#2f64c8);border-color:rgba(255,255,255,.3);color:#fff}.btn.rec span{color:rgba(255,255,255,.8)}
 html[data-theme=dark] .btn{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.14)}
 html[data-theme=dark] .btn span{color:#9a9aa8}
 html[data-theme=dark] .btn.rec{background:linear-gradient(160deg,#4a86ea,#2f64c8)}
+.slider{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.sl img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.7);box-shadow:0 18px 40px -18px rgba(20,20,60,.45);background:rgba(127,127,127,.12)}
+.sl figcaption{margin-top:10px;font-size:13px;color:#55534d;text-align:center}
+html[data-theme=dark] .sl figcaption{color:#b4b4c0}
+html[data-theme=dark] .sl img{border-color:rgba(255,255,255,.14)}
+.nav{position:absolute;top:calc(50% - 30px);z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:26px;line-height:1;color:#1f1e1d;cursor:pointer;box-shadow:0 6px 18px -6px rgba(20,20,60,.4)}
+.nav.prev{left:12px}.nav.next{right:12px}
+html[data-theme=dark] .nav{background:rgba(30,30,40,.7);color:#f2f2f6;border-color:rgba(255,255,255,.2)}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(127,127,127,.4);cursor:pointer;transition:all .2s}.dots i.on{width:20px;border-radius:4px;background:#4a86ea}
 .grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;text-align:left}
 .card{padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .card h3{margin:0 0 8px;font-size:15px}.card p,.card li{margin:0;font-size:13.5px;line-height:1.65;color:#55534d}
@@ -84,11 +97,18 @@ html[data-theme=dark] .foot{color:#8d8d9b}
 <h2 data-i="dl">Download</h2>
 <p class="sub" data-i="dlsub">Free. v0.1.0 Beta. Works offline; your boards stay on your computer.</p>
 <div class="dl">
-<a class="btn" id="b-mac-arm" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-0.1.0-beta.1-arm64.dmg"><b>macOS · Apple Silicon</b><span>.dmg · M1, M2, M3, M4</span></a>
-<a class="btn" id="b-mac-x64" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-0.1.0-beta.1-x64.dmg"><b>macOS · Intel</b><span>.dmg</span></a>
-<a class="btn" id="b-win" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-Setup-0.1.0-beta.1.exe"><b>Windows · Installer</b><span>.exe · 64-bit</span></a>
-<a class="btn" id="b-winzip" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-0.1.0-beta.1-win.zip"><b>Windows · Portable</b><span data-i="zip">.zip · no install</span></a>
+<a class="btn" id="b-mac-arm" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-0.1.0-beta.1-arm64.dmg"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><div><b>macOS · Apple Silicon</b><span>.dmg · M1, M2, M3, M4</span></div></a>
+<a class="btn" id="b-mac-x64" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-0.1.0-beta.1-x64.dmg"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><div><b>macOS · Intel</b><span>.dmg</span></div></a>
+<a class="btn" id="b-win" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-Setup-0.1.0-beta.1.exe"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><div><b>Windows · Installer</b><span>.exe · 64-bit</span></div></a>
+<a class="btn" id="b-winzip" href="https://github.com/zansongame/liquid-board-landing-page/releases/download/v0.1.0-beta.1/LiquidBoard-0.1.0-beta.1-win.zip"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><div><b>Windows · Portable</b><span data-i="zip">.zip · no install</span></div></a>
 </div>
+</section>
+
+<section class="panel" id="shots">
+<h2 data-i="sh">Screenshots</h2>
+<p class="sub" data-i="shsub">A quick look at Liquid Board. Swipe, scroll or use the arrows.</p>
+<div class="slider"><button class="nav prev" aria-label="Previous">&#8249;</button><div class="track" id="track"><figure class="sl"><img src="assets/shots/board-full.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s1"></figcaption></figure><figure class="sl"><img src="assets/shots/board-client.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s2"></figcaption></figure><figure class="sl"><img src="assets/shots/board-minimal-white.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s3"></figcaption></figure><figure class="sl"><img src="assets/shots/board-art-dark.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s4"></figcaption></figure><figure class="sl"><img src="assets/shots/board-translucent.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s5"></figcaption></figure><figure class="sl"><img src="assets/shots/board-minimal-paper.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s6"></figcaption></figure><figure class="sl"><img src="assets/shots/menu-dark.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s7"></figcaption></figure><figure class="sl"><img src="assets/shots/settings.jpg" alt="" loading="lazy" decoding="async"><figcaption data-i="s8"></figcaption></figure></div><button class="nav next" aria-label="Next">&#8250;</button></div>
+<div class="dots" id="dots"></div>
 </section>
 
 <div class="grid">
@@ -106,13 +126,13 @@ html[data-theme=dark] .foot{color:#8d8d9b}
 <script>
 const D=document.documentElement;
 const T={
- en:{by:"Design by",ver:"v0.1.0 · Beta · Indie",dl:"Download",dlsub:"Free. v0.1.0 Beta. Works offline; your boards stay on your computer.",zip:".zip · no install",
+ en:{sh:"Screenshots",shsub:"A quick look at Liquid Board. Swipe, scroll or use the arrows.",s1:"A full client project: lots of windows, wires, checklists and deadlines",s2:"Moodboards, checklists and widgets on a nature wallpaper",s3:"Minimal and clean: a soft white gradient background",s4:"Dark UI for late-night work",s5:"Full translucent mode over a wallpaper",s6:"Another minimal board with a gentle gradient",s7:"The boards menu, dark theme, with live previews",s8:"Settings: themes, backgrounds, blur and performance",by:"Design by",ver:"v0.1.0 · Beta · Indie",dl:"Download",dlsub:"Free. v0.1.0 Beta. Works offline; your boards stay on your computer.",zip:".zip · no install",
  nt:"Indie beta - not an official, signed app",nb:"Liquid Board is an independent (indie) project and v0.1.0 is still a beta. It is not an official release and the app is not code-signed or notarized, so macOS and Windows will show a warning the first time you open it. That is expected. Please download it only from this page.",
  mh:"Opening it on macOS",m1:"Open the .dmg and drag Liquid Board to Applications.",m2:"First launch: right-click (or Control-click) the app, choose Open, then Open again.",m3:"If macOS says the app is damaged, run this once in Terminal:",
  wh:"Opening it on Windows",w1:"Run the installer. If you see \"Windows protected your PC\", click More info, then Run anyway.",w2:"Prefer not to install? Unzip the portable .zip and run Liquid Board.exe.",
  fh:"What is inside",f1:"Infinite canvas with glass windows and cards",f2:"Wires between windows, widgets, comments, search",f3:"Light, dark and full translucent themes, nature backgrounds",f4:"Bengali and English, works offline, backup and import",
  foot:"Indie project, beta software. Not affiliated with Apple or Microsoft."},
- bn:{by:"ডিজাইন বাই",ver:"v0.1.0 · বেটা · ইন্ডি",dl:"ডাউনলোড",dlsub:"ফ্রি। v0.1.0 বেটা। অফলাইনে চলে; আপনার বোর্ড আপনার কম্পিউটারেই থাকে।",zip:".zip · ইনস্টল ছাড়া",
+ bn:{sh:"স্ক্রিনশট",shsub:"Liquid Board-এর এক ঝলক। সোয়াইপ, স্ক্রল বা তীর চেপে দেখুন।",s1:"পুরো একটি ক্লায়েন্ট প্রজেক্ট: অনেক উইন্ডো, তার, চেকলিস্ট ও ডেডলাইন",s2:"প্রকৃতির ওয়ালপেপারে মুডবোর্ড, চেকলিস্ট ও উইজেট",s3:"মিনিমাল ও পরিচ্ছন্ন: নরম সাদা গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড",s4:"রাতের কাজের জন্য ডার্ক UI",s5:"ওয়ালপেপারের ওপর ফুল ট্রান্সলুসেন্ট মোড",s6:"নরম গ্রেডিয়েন্টের আরেকটি মিনিমাল বোর্ড",s7:"বোর্ড মেনু, ডার্ক থিম, লাইভ প্রিভিউসহ",s8:"সেটিংস: থিম, ব্যাকগ্রাউন্ড, ব্লার ও পারফরম্যান্স",by:"ডিজাইন বাই",ver:"v0.1.0 · বেটা · ইন্ডি",dl:"ডাউনলোড",dlsub:"ফ্রি। v0.1.0 বেটা। অফলাইনে চলে; আপনার বোর্ড আপনার কম্পিউটারেই থাকে।",zip:".zip · ইনস্টল ছাড়া",
  nt:"ইন্ডি বেটা - অফিসিয়াল বা সাইন করা অ্যাপ নয়",nb:"Liquid Board একটি স্বাধীন (ইন্ডি) প্রজেক্ট এবং v0.1.0 এখনও বেটা। এটি কোনো অফিসিয়াল রিলিজ নয়, অ্যাপটি কোড-সাইন বা নোটারাইজ করাও নয়। তাই প্রথমবার খুললে macOS ও Windows সতর্কতা দেখাবে। এটা স্বাভাবিক। শুধু এই পেজ থেকেই ডাউনলোড করুন।",
  mh:"macOS-এ খোলার নিয়ম",m1:".dmg খুলে Liquid Board-কে Applications-এ টেনে নিন।",m2:"প্রথমবার: অ্যাপে ডান ক্লিক (বা Control-ক্লিক) করে Open বেছে নিন, তারপর আবার Open চাপুন।",m3:"macOS যদি বলে অ্যাপ নষ্ট (damaged), Terminal-এ একবার এই কমান্ড দিন:",
  wh:"Windows-এ খোলার নিয়ম",w1:"ইনস্টলার চালান। \"Windows protected your PC\" এলে More info চেপে Run anyway দিন।",w2:"ইনস্টল না করতে চাইলে পোর্টেবল .zip আনজিপ করে Liquid Board.exe চালান।",
@@ -130,5 +150,15 @@ const ua=navigator.userAgent;let rec=null;
 if(/Windows/i.test(ua))rec='b-win';
 else if(/Mac/i.test(ua)){rec='b-mac-arm';try{const c=document.createElement('canvas').getContext('webgl'),e=c&&c.getExtension('WEBGL_debug_renderer_info'),r=e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'';if(/Intel/i.test(r)&&!/Apple/i.test(r))rec='b-mac-x64'}catch(_){}}
 if(rec)document.getElementById(rec).classList.add('rec');
+/* screenshot slider */
+(function(){const tr=document.getElementById('track'),dots=document.getElementById('dots'),n=tr.children.length;
+ for(let i=0;i<n;i++){const d=document.createElement('i');d.onclick=()=>go(i);dots.append(d)}
+ const idx=()=>Math.round(tr.scrollLeft/(tr.clientWidth+14));
+ const go=i=>tr.scrollTo({left:Math.max(0,Math.min(n-1,i))*(tr.clientWidth+14),behavior:'smooth'});
+ const paint=()=>[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx()));
+ tr.addEventListener('scroll',()=>requestAnimationFrame(paint));paint();
+ document.querySelector('.nav.prev').onclick=()=>go(idx()-1);document.querySelector('.nav.next').onclick=()=>go(idx()+1);
+ tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+})();
 </script>
 </body></html>
